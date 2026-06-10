@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Arif — Graphic Designer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --charcoal: #1C1C1A;
+    --deep-brown: #3A2E28;
+    --dusty-rose: #C4857A;
+    --blush: #E8C5BC;
+    --sage: #7A9E8A;
+    --sage-light: #BDD4C5;
+    --gold: #C9A96E;
+    --gold-light: #F0DFBB;
+    --ink: #2A2420;
+    --muted: #8A8178;
+    --border: #DDD8CF;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--charcoal); color: var(--cream); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(28,28,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 0.05em; color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: rgba(245,240,232,0.65); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* PAGE SECTIONS */
+  section { min-height: 100vh; }
+
+  /* ── COVER ── */
+  #cover {
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 0 3rem; padding-top: 80px; gap: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .cover-bg-art {
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+    pointer-events: none; opacity: 0.06;
+  }
+  .cover-text { position: relative; z-index: 2; }
+  .cover-eyebrow {
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--dusty-rose); margin-bottom: 1.5rem;
+  }
+  .cover-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900; line-height: 0.95;
+    color: var(--cream); margin-bottom: 1.2rem;
+  }
+  .cover-name em { font-style: italic; color: var(--gold); }
+  .cover-title {
+    font-size: 1rem; font-weight: 300; letter-spacing: 0.08em;
+    color: var(--muted); margin-bottom: 2.5rem; text-transform: uppercase;
+  }
+  .cover-tags { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .tag {
+    padding: 0.35rem 1rem; border: 1px solid rgba(201,169,110,0.4);
+    font-size: 0.75rem; letter-spacing: 0.1em; color: var(--gold);
+    border-radius: 2px; text-transform: uppercase;
+  }
+  .cover-cta {
+    display: inline-block; padding: 0.9rem 2.2rem;
+    background: var(--dusty-rose); color: var(--cream);
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px; transition: background 0.2s;
+  }
+  .cover-cta:hover { background: #b57268; }
+
+  .cover-visual { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; }
+  .cover-frame {
+    width: 380px; height: 480px;
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 4px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #2a2420 0%, #1c1c1a 100%);
+  }
+  .cover-frame-inner {
+    position: absolute; inset: 20px;
+    border: 1px solid rgba(201,169,110,0.15);
+    border-radius: 2px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1rem;
+  }
+  .cover-monogram {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: conic-gradient(var(--dusty-rose) 0deg, var(--gold) 120deg, var(--sage) 240deg, var(--dusty-rose) 360deg);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700;
+    color: var(--charcoal);
+  }
+  .cover-frame-label {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    text-align: center;
+  }
+  .cover-frame-dots { display: flex; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--warm-white); color: var(--ink);
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+    padding: 6rem 3rem; align-items: center;
+  }
+  .about-left {}
+  .section-label {
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--dusty-rose); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .about-headline {
+    font-family: 'Playfair Display', serif; font-size: 2.8rem;
+    font-weight: 700; line-height: 1.1; color: var(--deep-brown);
+    margin-bottom: 1.5rem;
+  }
+  .about-headline em { font-style: italic; color: var(--dusty-rose); }
+  .about-bio {
+    font-size: 1rem; line-height: 1.8; color: #5A504A;
+    margin-bottom: 2rem; font-weight: 300;
+  }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .skill-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1rem 1.2rem;
+  }
+  .skill-card h4 {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--muted); margin-bottom: 0.6rem;
+  }
+  .skill-list { font-size: 0.85rem; color: var(--deep-brown); line-height: 1.7; font-weight: 400; }
+
+  .about-right {}
+  .stats-row { display: flex; gap: 2rem; margin-bottom: 3rem; }
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: 'Playfair Display', serif; font-size: 2.5rem;
+    font-weight: 900; color: var(--dusty-rose); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+  .software-row { margin-bottom: 2rem; }
+  .software-row h4 {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+  .sw-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .sw-pill {
+    padding: 0.4rem 1rem; background: var(--charcoal); color: var(--cream);
+    font-size: 0.78rem; border-radius: 2px; letter-spacing: 0.05em;
+  }
+  .sw-pill.light { background: var(--cream); color: var(--deep-brown); border: 1px solid var(--border); }
+
+  /* ── PROJECTS WRAPPER ── */
+  .project-section { background: var(--charcoal); padding: 5rem 3rem; }
+  .project-section.alt { background: #201E1C; }
+  .project-section.light { background: var(--cream); color: var(--ink); }
+  .project-section.light .section-label { color: var(--dusty-rose); }
+  .project-section.light .section-label::after { background: var(--border); }
+
+  .proj-header { margin-bottom: 3.5rem; }
+  .proj-header .section-label { color: var(--gold); }
+  .proj-header .section-label::after { background: rgba(201,169,110,0.3); }
+  .proj-title {
+    font-family: 'Playfair Display', serif; font-size: 2.2rem;
+    font-weight: 700; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .proj-subtitle { font-size: 0.9rem; color: var(--muted); font-weight: 300; }
+
+  .project-section.light .proj-title { color: var(--deep-brown); }
+  .project-section.light .proj-subtitle { color: var(--muted); }
+  .project-section.light .proj-header .section-label { color: var(--dusty-rose); }
+  .project-section.light .proj-header .section-label::after { background: var(--border); }
+
+  /* ── SOCIAL MEDIA PROJECT ── */
+  .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+  .insta-post {
+    aspect-ratio: 1/1; border-radius: 4px; overflow: hidden;
+    position: relative; display: flex; align-items: flex-end;
+  }
+  .insta-1 { background: linear-gradient(145deg, #1a0a06 0%, #3D1A0E 40%, #7A3520 100%); }
+  .insta-2 { background: linear-gradient(145deg, #0D1F15 0%, #1A3828 40%, #2E6045 100%); }
+
+  .insta-content { padding: 1.5rem; position: relative; z-index: 2; }
+  .insta-brand { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1; }
+  .insta-sub { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+  .insta-badge {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 50%;
+    width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .clothing-abstract {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.3;
+  }
+  .clothing-abstract::before {
+    content: '';
+    position: absolute; top: -30%; left: -20%;
+    width: 140%; height: 140%;
+    border-radius: 50%;
+    border: 60px solid rgba(196,133,122,0.4);
+  }
+  .clothing-abstract::after {
+    content: '';
+    position: absolute; top: 20%; right: -30%;
+    width: 80%; height: 80%;
+    border-radius: 50%;
+    background: rgba(255,200,150,0.08);
+  }
+
+  .banner-strip {
+    height: 160px; border-radius: 4px; overflow: hidden;
+    position: relative; display: flex; align-items: center; padding: 2rem;
+    margin-bottom: 1rem;
+  }
+  .banner-1 { background: linear-gradient(100deg, #1C0D0D 0%, #4A1A1A 60%, #7A2A2A 100%); }
+  .banner-2 { background: linear-gradient(100deg, #0A1422 0%, #1A2E4A 60%, #2A4A72 100%); }
+  .banner-text { position: relative; z-index: 2; }
+  .banner-brand { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: #fff; }
+  .banner-offer { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; }
+  .banner-cta-btn {
+    position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+    padding: 0.6rem 1.4rem; background: #fff; color: #1a1a1a;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .banner-accent {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 35%;
+    opacity: 0.15;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.3) 10px, rgba(255,255,255,0.3) 12px);
+  }
+
+  .product-ad {
+    border-radius: 4px; overflow: hidden; position: relative;
+    height: 240px; display: flex; align-items: center;
+    margin-bottom: 1rem;
+  }
+  .product-1 { background: linear-gradient(135deg, #F5F0E8 0%, #E8DFCE 100%); }
+  .product-1 .prod-text h3 { color: var(--deep-brown); }
+  .product-1 .prod-text p { color: var(--muted); }
+  .product-1 .prod-price { color: var(--dusty-rose); }
+  .product-visual {
+    width: 180px; height: 180px; margin: 0 auto;
+    position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .prod-text { padding: 2rem; position: relative; z-index: 2; }
+  .prod-category { font-family: 'Space Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 0.5rem; }
+  .prod-name { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .prod-desc { font-size: 0.82rem; font-weight: 300; margin-bottom: 1rem; max-width: 200px; line-height: 1.6; }
+  .prod-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+
+  .project-meta {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .project-section.light .project-meta { border-top-color: var(--border); }
+  .meta-item { }
+  .meta-label { font-family: 'Space Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 4px; }
+  .meta-value { font-size: 0.82rem; color: var(--cream); font-weight: 400; }
+  .project-section.light .meta-value { color: var(--deep-brown); }
+
+  /* ── LOGOS ── */
+  .logos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .logo-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px; overflow: hidden;
+  }
+  .logo-display {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .logo-bakery-bg { background: linear-gradient(145deg, #2A1F14, #3A2A18); }
+  .logo-crochet-bg { background: linear-gradient(145deg, #1A1228, #2A1E3C); }
+  .logo-fitness-bg { background: linear-gradient(145deg, #0D1A10, #152814); }
+
+  /* Bakery Logo SVG-style */
+  .logo-bakery {
+    text-align: center;
+  }
+  .logo-bakery .logo-mark {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--gold); display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 1.8rem;
+  }
+  .logo-bakery .logo-wordmark {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+  .logo-bakery .logo-tagline {
+    font-family: 'Space Mono', monospace; font-size: 0.55rem;
+    letter-spacing: 0.25em; text-transform: uppercase; color: rgba(201,169,110,0.6);
+    margin-top: 4px;
+  }
+
+  .logo-crochet {
+    text-align: center;
+  }
+  .logo-crochet .logo-mark {
+    width: 64px; height: 64px; border-radius: 4px;
+    border: 2px solid #C9A0DC; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px; position: relative;
+    font-size: 1.5rem;
+  }
+  .logo-crochet .logo-wordmark {
+    font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 500;
+    color: #C9A0DC; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .logo-crochet .logo-tagline {
+    font-family: 'DM Sans', sans-serif; font-size: 0.6rem;
+    letter-spacing: 0.1em; color: rgba(201,160,220,0.5); margin-top: 4px;
+  }
+
+  .logo-fitness {
+    text-align: center;
+  }
+  .logo-fitness .logo-mark {
+    width: 68px; height: 68px;
+    background: linear-gradient(135deg, #2ECC71, #1A8A4A);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px; font-size: 1.5rem;
+  }
+  .logo-fitness .logo-wordmark {
+    font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 500;
+    color: #5CDD8A; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .logo-fitness .logo-tagline {
+    font-size: 0.58rem; letter-spacing: 0.1em; color: rgba(92,221,138,0.5); margin-top: 4px;
+  }
+
+  .logo-info { padding: 1.2rem; }
+  .logo-name { font-size: 0.9rem; font-weight: 500; color: var(--cream); margin-bottom: 0.5rem; }
+  .logo-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; margin-bottom: 1rem; }
+  .palette { display: flex; gap: 6px; }
+  .swatch { width: 24px; height: 24px; border-radius: 2px; }
+
+  .logo-mockup-strip {
+    height: 80px; display: flex; align-items: center; justify-content: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em;
+    font-family: 'Space Mono', monospace; gap: 1rem;
+  }
+  .mockup-pill {
+    padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; font-size: 0.62rem; color: rgba(255,255,255,0.4);
+  }
+
+  /* ── POSTERS ── */
+  .posters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .poster {
+    border-radius: 4px; overflow: hidden; position: relative;
+    aspect-ratio: 2/3; display: flex; flex-direction: column;
+  }
+  .poster-event { background: #080808; }
+  .poster-awareness { background: linear-gradient(160deg, #0A0A1A, #1A1040); }
+
+  .poster-event-inner {
+    flex: 1; padding: 2.5rem 2rem; display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative;
+  }
+  .poster-bg-circle {
+    position: absolute; top: -10%; left: -20%;
+    width: 120%; height: 60%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(196,133,122,0.25) 0%, transparent 70%);
+  }
+  .poster-lines {
+    position: absolute; top: 0; right: 0; left: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(255,255,255,0.025) 28px, rgba(255,255,255,0.025) 29px);
+  }
+  .poster-eyebrow {
+    font-family: 'Space Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--dusty-rose);
+    margin-bottom: 0.8rem; position: relative; z-index: 2;
+  }
+  .poster-event-name {
+    font-family: 'Playfair Display', serif; font-size: 2.4rem;
+    font-weight: 900; color: #fff; line-height: 0.95;
+    margin-bottom: 0.8rem; position: relative; z-index: 2;
+  }
+  .poster-event-name em { font-style: italic; color: var(--gold); }
+  .poster-details {
+    font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.8;
+    position: relative; z-index: 2;
+  }
+  .poster-divider { width: 40px; height: 1px; background: var(--gold); margin: 1rem 0; }
+  .poster-top-tag {
+    position: absolute; top: 2rem; right: 2rem; z-index: 2;
+    font-family: 'Space Mono', monospace; font-size: 0.62rem;
+    writing-mode: vertical-rl; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.2);
+  }
+
+  .poster-awareness-inner {
+    flex: 1; padding: 2.5rem 2rem; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+  }
+  .awareness-orb {
+    position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(122,158,138,0.4) 0%, transparent 70%);
+  }
+  .awareness-title {
+    font-family: 'Playfair Display', serif; font-size: 3rem;
+    font-weight: 900; color: var(--sage-light); line-height: 0.9;
+    position: relative; z-index: 2;
+  }
+  .awareness-stat {
+    text-align: center; position: relative; z-index: 2;
+  }
+  .awareness-big { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--sage); }
+  .awareness-context { font-size: 0.75rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+  .awareness-cta {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); border-top: 1px solid rgba(122,158,138,0.3);
+    padding-top: 1rem; position: relative; z-index: 2;
+  }
+
+  /* ── BRAND IDENTITY ── */
+  .brand-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+  .brand-logo-section { }
+  .brand-logo-card {
+    height: 280px; border-radius: 4px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, #0F1920, #1A2E3A);
+    margin-bottom: 1.5rem; position: relative;
+  }
+  .brand-logo-card::before {
+    content: ''; position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(189,212,197,0.08) 0%, transparent 60%);
+  }
+  .brand-logo-inner { text-align: center; position: relative; z-index: 2; }
+  .brand-logo-mark {
+    font-family: 'Playfair Display', serif; font-size: 2.8rem;
+    font-weight: 900; color: var(--sage-light); letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .brand-logo-mark span { color: var(--sage); }
+  .brand-logo-sub {
+    font-family: 'Space Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: rgba(189,212,197,0.5); margin-top: 8px;
+  }
+  .brand-logo-ring {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 1px solid rgba(189,212,197,0.15);
+  }
+
+  .brand-colors { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+  .brand-swatch {
+    flex: 1; height: 60px; border-radius: 4px; position: relative;
+    display: flex; align-items: flex-end; padding: 6px 8px;
+  }
+  .brand-swatch span { font-size: 0.58rem; font-family: 'Space Mono', monospace; }
+
+  .brand-type { margin-bottom: 1.5rem; }
+  .type-label { font-family: 'Space Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 0.5rem; }
+  .type-display { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream); font-weight: 400; }
+  .type-body { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .brand-collateral { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .biz-card {
+    aspect-ratio: 1.75/1; border-radius: 4px; overflow: hidden;
+    position: relative; padding: 1.2rem;
+    background: linear-gradient(145deg, #0F1920, #1A2E3A);
+    border: 1px solid rgba(189,212,197,0.1);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .biz-card-back { background: linear-gradient(145deg, #1A2E3A, #2A4A3E); }
+  .biz-name { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--sage-light); font-weight: 700; }
+  .biz-role { font-size: 0.6rem; color: rgba(189,212,197,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+  .biz-contact { font-size: 0.6rem; color: rgba(255,255,255,0.4); line-height: 1.8; }
+  .biz-logo-sm { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--sage-light); text-align: right; }
+
+  .brand-social-post {
+    grid-column: span 2;
+    aspect-ratio: 1/1; border-radius: 4px; overflow: hidden;
+    background: linear-gradient(145deg, #0F1920, #1A2E3A);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; padding: 1.5rem;
+  }
+  .social-post-inner { text-align: center; position: relative; z-index: 2; }
+  .social-product-name { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--sage-light); }
+  .social-product-sub { font-size: 0.75rem; color: rgba(189,212,197,0.5); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 6px; }
+  .social-post-decor {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 85%; height: 85%; border-radius: 50%;
+    border: 1px solid rgba(189,212,197,0.06);
+    pointer-events: none;
+  }
+
+  /* ── AI PROJECT ── */
+  .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .ai-card {
+    border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .ai-step-label {
+    background: rgba(255,255,255,0.04); padding: 0.75rem 1rem;
+    font-family: 'Space Mono', monospace; font-size: 0.62rem;
+    text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .step-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--gold); color: var(--charcoal);
+    font-size: 0.6rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ai-card-body { padding: 1.5rem; }
+  .ai-concept-visual {
+    height: 160px; background: linear-gradient(135deg, #1A0A2E 0%, #2E0A1A 50%, #0A1A2E 100%);
+    border-radius: 4px; margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .ai-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .ai-glow {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(150,100,220,0.6), transparent 70%);
+    position: relative; z-index: 2;
+  }
+  .ai-label-text { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+  .ai-label-text strong { color: var(--cream); font-weight: 500; }
+
+  .ai-process-steps { display: flex; flex-direction: column; gap: 0.75rem; }
+  .process-step {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 0.75rem; background: rgba(255,255,255,0.03);
+    border-radius: 4px; border-left: 2px solid var(--gold);
+  }
+  .process-icon { font-size: 1rem; flex-shrink: 0; }
+  .process-text { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+  .process-text strong { color: var(--cream); font-weight: 500; display: block; margin-bottom: 2px; }
+
+  .ai-final-visual {
+    height: 200px;
+    background: linear-gradient(135deg, #080808, #1A1040, #2A0A1A);
+    border-radius: 4px; margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .ai-final-text {
+    font-family: 'Playfair Display', serif; font-size: 2rem;
+    font-weight: 900; color: #fff; text-align: center;
+    position: relative; z-index: 2; line-height: 1;
+  }
+  .ai-final-text em { color: #C9A0DC; font-style: italic; display: block; font-size: 1rem; margin-top: 4px; }
+  .ai-radial {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent 0deg, rgba(100,60,180,0.15) 30deg, transparent 60deg, transparent 180deg, rgba(180,60,100,0.15) 210deg, transparent 240deg);
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .ai-disclaimer {
+    font-family: 'Space Mono', monospace; font-size: 0.62rem;
+    color: var(--muted); letter-spacing: 0.08em; line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--deep-brown); min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6rem 3rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .contact-bg {
+    position: absolute; top: -20%; left: -10%; right: -10%; bottom: -20%;
+    background: radial-gradient(ellipse at center, rgba(196,133,122,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .contact-eyebrow {
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--dusty-rose);
+    margin-bottom: 1.5rem; position: relative; z-index: 2;
+  }
+  .contact-headline {
+    font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900; color: var(--cream); margin-bottom: 1rem;
+    position: relative; z-index: 2;
+  }
+  .contact-headline em { font-style: italic; color: var(--gold); }
+  .contact-sub { font-size: 1rem; color: var(--muted); margin-bottom: 3rem; font-weight: 300; position: relative; z-index: 2; }
+  .contact-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; position: relative; z-index: 2; }
+  .contact-link {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    padding: 1.5rem 2rem; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px; text-decoration: none; color: var(--cream);
+    transition: border-color 0.2s, background 0.2s; min-width: 140px;
+    background: rgba(255,255,255,0.03);
+  }
+  .contact-link:hover { border-color: rgba(196,133,122,0.5); background: rgba(196,133,122,0.06); }
+  .contact-link-icon { font-size: 1.5rem; }
+  .contact-link-label { font-family: 'Space Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); }
+  .contact-link-value { font-size: 0.85rem; }
+  .contact-available {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.82rem; color: var(--muted); position: relative; z-index: 2;
+  }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .footer-rule { width: 100%; height: 1px; background: rgba(255,255,255,0.06); margin: 3rem 0 2rem; }
+  .footer-credit { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; }
+
+  /* Utility */
+  .divider { width: 40px; height: 2px; background: var(--dusty-rose); margin: 1.5rem 0; }
+  .divider.gold { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ayesha Arif</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#logos">Logos</a></li>
+    <li><a href="#posters">Posters</a></li>
+    <li><a href="#brand">Brand</a></li>
+    <li><a href="#ai">AI Design</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── PAGE 1: COVER ── -->
+<section id="cover">
+  <svg class="cover-bg-art" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="600" cy="200" r="300" fill="none" stroke="white" stroke-width="1"/>
+    <circle cx="600" cy="200" r="200" fill="none" stroke="white" stroke-width="0.5"/>
+    <circle cx="600" cy="200" r="100" fill="none" stroke="white" stroke-width="0.5"/>
+    <line x1="0" y1="400" x2="800" y2="400" stroke="white" stroke-width="0.5"/>
+    <line x1="400" y1="0" x2="400" y2="800" stroke="white" stroke-width="0.5"/>
+  </svg>
+
+  <div class="cover-text">
+    <p class="cover-eyebrow">Student Portfolio · 2025</p>
+    <h1 class="cover-name">Ayesha<br><em>Arif</em></h1>
+    <p class="cover-title">Graphic Design Student &nbsp;·&nbsp; Visual Creator</p>
+    <div class="cover-tags">
+      <span class="tag">Brand Identity</span>
+      <span class="tag">Social Media</span>
+      <span class="tag">Print Design</span>
+      <span class="tag">AI-Assisted</span>
+    </div>
+    <a href="#about" class="cover-cta">View My Work</a>
+  </div>
+
+  <div class="cover-visual">
+    <div class="cover-frame">
+      <div class="cover-frame-inner">
+        <div class="cover-monogram">AA</div>
+        <p class="cover-frame-label">Based in Pakistan<br>Available for Projects</p>
+        <div class="cover-frame-dots">
+          <div class="dot" style="background:var(--dusty-rose)"></div>
+          <div class="dot" style="background:var(--gold)"></div>
+          <div class="dot" style="background:var(--sage)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PAGE 2: ABOUT ── -->
+<section id="about">
+  <div class="about-left">
+    <p class="section-label">About Me</p>
+    <h2 class="about-headline">Learning to<br>design with <em>heart</em></h2>
+    <p class="about-bio">
+      Hi, I'm Ayesha, a graphic design student with a passion for visual storytelling. I love creating social media content, logos, and brand identities that feel intentional and beautiful. I work across Canva, Photoshop, and Illustrator, and I'm always learning something new. Currently building my portfolio and open to student collaborations and small projects.
+    </p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Core Skills</h4>
+        <p class="skill-list">Brand Identity<br>Logo Design<br>Social Media Design<br>Print & Packaging</p>
+      </div>
+      <div class="skill-card">
+        <h4>Also Skilled In</h4>
+        <p class="skill-list">Typography<br>Color Theory<br>AI-Assisted Design<br>Photo Editing</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="stats-row">
+      <div class="stat">
+        <p class="stat-number">5+</p>
+        <p class="stat-label">Projects</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">3+</p>
+        <p class="stat-label">Brands</p>
+      </div>
+      <div class="stat">
+        <p class="stat-number">1+</p>
+        <p class="stat-label">Year Exp.</p>
+      </div>
+    </div>
+
+    <div class="software-row">
+      <h4>Design Software</h4>
+      <div class="sw-pills">
+        <span class="sw-pill">Adobe Photoshop</span>
+        <span class="sw-pill">Adobe Illustrator</span>
+        <span class="sw-pill">Canva Pro</span>
+        <span class="sw-pill">Adobe InDesign</span>
+      </div>
+    </div>
+    <div class="software-row">
+      <h4>AI Tools</h4>
+      <div class="sw-pills">
+        <span class="sw-pill light">Midjourney</span>
+        <span class="sw-pill light">Adobe Firefly</span>
+        <span class="sw-pill light">DALL·E 3</span>
+        <span class="sw-pill light">Remove.bg</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PAGE 3: SOCIAL MEDIA DESIGNS ── -->
+<section id="social" class="project-section">
+  <div class="proj-header">
+    <p class="section-label" style="color:var(--gold)">Project 01 &nbsp;&nbsp;&nbsp; Social Media Design</p>
+    <h2 class="proj-title">Campaign Visuals</h2>
+    <p class="proj-subtitle">Instagram posts, promotional banners & product advertisements</p>
+  </div>
+
+  <!-- Instagram Posts -->
+  <p style="font-family:'Space Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.2em; color:var(--muted); margin-bottom:1rem;">Instagram Posts, Clothing Brand Campaign: <em style="color:rgba(255,255,255,0.3); font-style:normal;">VELOUR</em></p>
+  <div class="social-grid" style="margin-bottom:2.5rem;">
+    <div class="insta-post insta-1">
+      <div class="clothing-abstract"></div>
+      <div class="insta-badge" style="font-size:0.7rem;font-family:'Space Mono',monospace">NEW</div>
+      <div class="insta-content">
+        <div class="insta-brand">VELOUR</div>
+        <div class="insta-sub">New Collection Autumn '25</div>
+      </div>
+    </div>
+    <div class="insta-post insta-2" style="background:linear-gradient(145deg,#0A1F1A 0%,#163028 40%,#1E4034 100%)">
+      <div class="insta-badge" style="top:1.2rem;left:1.2rem;right:auto;font-size:0.7rem;font-family:'Space Mono',monospace">ECO</div>
+      <div class="insta-content" style="padding:1.5rem">
+        <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:6px">Limited Edition</div>
+        <div class="insta-brand" style="font-size:1.3rem">Earth&nbsp;Tones<br>Edit</div>
+        <div class="insta-sub" style="margin-top:6px">Wear the season</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Promo Banners -->
+  <p style="font-family:'Space Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.2em; color:var(--muted); margin-bottom:1rem;">Promotional Banners, Restaurant: <em style="color:rgba(255,255,255,0.3); font-style:normal;">NOOR</em></p>
+  <div class="banner-strip banner-1" style="margin-bottom:1rem;">
+    <div class="banner-accent"></div>
+    <div class="banner-text">
+      <div class="banner-brand">NOOR</div>
+      <div class="banner-offer">Ramzan Special Menu, 30% off entire menu</div>
+    </div>
+    <div class="banner-cta-btn">Order Now</div>
+  </div>
+  <div class="banner-strip banner-2">
+    <div class="banner-accent" style="background:repeating-linear-gradient(-45deg,transparent,transparent 10px,rgba(255,255,255,0.15) 10px,rgba(255,255,255,0.15) 12px)"></div>
+    <div class="banner-text">
+      <div class="banner-brand" style="font-size:1.5rem">Weekend&nbsp;Brunch</div>
+      <div class="banner-offer">Every Saturday and Sunday, 11AM to 3PM</div>
+    </div>
+    <div class="banner-cta-btn" style="background:var(--gold);color:var(--charcoal)">Reserve</div>
+  </div>
+
+  <!-- Product Ad -->
+  <p style="font-family:'Space Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.2em; color:var(--muted); margin:2rem 0 1rem;">Product Advertisement, Skincare: <em style="color:rgba(255,255,255,0.3); font-style:normal;">PETAL</em></p>
+  <div class="product-ad product-1">
+    <div class="prod-text">
+      <div class="prod-category">Skincare · Natural</div>
+      <div class="prod-name" style="color:var(--deep-brown)">Rose Hip<br>Serum</div>
+      <div class="prod-desc" style="color:#6A5A52">Brightening formula with 3% Vitamin C. For radiant, even skin.</div>
+      <div class="prod-price">PKR 2,800</div>
+    </div>
+    <div class="product-visual">
+      <svg viewBox="0 0 120 160" width="120" height="160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="35" y="20" width="50" height="110" rx="8" fill="#C4857A" opacity="0.9"/>
+        <rect x="45" y="10" width="30" height="18" rx="4" fill="#A86B60"/>
+        <rect x="40" y="35" width="40" height="60" rx="4" fill="rgba(255,255,255,0.15)"/>
+        <text x="60" y="68" font-family="Playfair Display,serif" font-size="8" font-weight="700" fill="white" text-anchor="middle">PETAL</text>
+        <text x="60" y="80" font-family="sans-serif" font-size="5" fill="rgba(255,255,255,0.7)" text-anchor="middle">ROSE HIP</text>
+        <text x="60" y="90" font-family="sans-serif" font-size="5" fill="rgba(255,255,255,0.7)" text-anchor="middle">SERUM</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="project-meta">
+    <div class="meta-item"><div class="meta-label">Goal</div><div class="meta-value">Drive brand engagement & online sales through scroll-stopping visual content</div></div>
+    <div class="meta-item"><div class="meta-label">Tools Used</div><div class="meta-value">Adobe Photoshop · Canva Pro · Adobe Illustrator</div></div>
+    <div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-value">2 Instagram posts · 2 banners · 1 product ad</div></div>
+  </div>
+</section>
+
+<!-- ── PAGE 4: LOGO DESIGNS ── -->
+<section id="logos" class="project-section alt">
+  <div class="proj-header">
+    <p class="section-label">Project 02 &nbsp;&nbsp;&nbsp; Logo Design</p>
+    <h2 class="proj-title">Brand Marks</h2>
+    <p class="proj-subtitle">Logo, Color palette, Mockup. Three fictional businesses</p>
+  </div>
+
+  <div class="logos-grid">
+    <!-- Bakery -->
+    <div class="logo-card">
+      <div class="logo-display logo-bakery-bg">
+        <div class="logo-bakery">
+          <div class="logo-mark" style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;">LD</div>
+          <div class="logo-wordmark">La Dorée</div>
+          <div class="logo-tagline">Artisan Bakery &amp; Patisserie</div>
+        </div>
+      </div>
+      <div class="logo-info">
+        <div class="logo-name">La Dorée Bakery</div>
+        <div class="logo-desc">A warm, golden identity evoking hand-crafted pastries and French tradition. Circular emblem on serif wordmark.</div>
+        <div class="palette" style="margin-bottom:0.75rem;">
+          <div class="swatch" style="background:#C9A96E" title="Warm Gold"></div>
+          <div class="swatch" style="background:#3A2E28" title="Deep Brown"></div>
+          <div class="swatch" style="background:#F5F0E8" title="Cream"></div>
+          <div class="swatch" style="background:#8A6A40" title="Caramel"></div>
+        </div>
+      </div>
+      <div class="logo-mockup-strip">
+        <span class="mockup-pill">Bag Mockup</span>
+        <span class="mockup-pill">Box Label</span>
+        <span class="mockup-pill">Stamp</span>
+      </div>
+    </div>
+
+    <!-- Crochet -->
+    <div class="logo-card">
+      <div class="logo-display logo-crochet-bg">
+        <div class="logo-crochet">
+          <div class="logo-mark" style="font-family:'DM Sans',sans-serif;font-size:1.2rem;font-weight:500;letter-spacing:0.05em;">KB</div>
+          <div class="logo-wordmark">Knot & Bloom</div>
+          <div class="logo-tagline">Handmade with love</div>
+        </div>
+      </div>
+      <div class="logo-info">
+        <div class="logo-name">Knot &amp; Bloom</div>
+        <div class="logo-desc">A modern crochet brand with a square mark and soft purple palette and blending craft with contemporary minimalism.</div>
+        <div class="palette" style="margin-bottom:0.75rem;">
+          <div class="swatch" style="background:#C9A0DC"></div>
+          <div class="swatch" style="background:#8A6A9E"></div>
+          <div class="swatch" style="background:#F5EEF8"></div>
+          <div class="swatch" style="background:#2A1E3C"></div>
+        </div>
+      </div>
+      <div class="logo-mockup-strip">
+        <span class="mockup-pill">Tag Label</span>
+        <span class="mockup-pill">Tote Bag</span>
+        <span class="mockup-pill">Social</span>
+      </div>
+    </div>
+
+    <!-- Fitness -->
+    <div class="logo-card">
+      <div class="logo-display logo-fitness-bg">
+        <div class="logo-fitness">
+          <div class="logo-mark" style="font-family:'DM Sans',sans-serif;font-size:1.3rem;font-weight:700;">FX</div>
+          <div class="logo-wordmark">ForgeX</div>
+          <div class="logo-tagline">Train · Grow · Dominate</div>
+        </div>
+      </div>
+      <div class="logo-info">
+        <div class="logo-name">ForgeX Fitness</div>
+        <div class="logo-desc">An energetic hexagon mark for a fitness center, communicating strength, structure, and forward momentum.</div>
+        <div class="palette" style="margin-bottom:0.75rem;">
+          <div class="swatch" style="background:#2ECC71"></div>
+          <div class="swatch" style="background:#1A8A4A"></div>
+          <div class="swatch" style="background:#0D1A10"></div>
+          <div class="swatch" style="background:#F0F0F0"></div>
+        </div>
+      </div>
+      <div class="logo-mockup-strip">
+        <span class="mockup-pill">Gym Shirt</span>
+        <span class="mockup-pill">Water Bottle</span>
+        <span class="mockup-pill">App Icon</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-meta">
+    <div class="meta-item"><div class="meta-label">Goal</div><div class="meta-value">Create distinctive, scalable logos that communicate brand personality at a glance</div></div>
+    <div class="meta-item"><div class="meta-label">Tools Used</div><div class="meta-value">Adobe Illustrator · Canva Pro</div></div>
+    <div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-value">3 logo systems · 3 color palettes · mockup applications</div></div>
+  </div>
+</section>
+
+<!-- ── PAGE 5: POSTERS & FLYERS ── -->
+<section id="posters" class="project-section">
+  <div class="proj-header">
+    <p class="section-label">Project 03 &nbsp;&nbsp;&nbsp; Poster &amp; Flyer Design</p>
+    <h2 class="proj-title">Print Campaigns</h2>
+    <p class="proj-subtitle">Event poster &amp; awareness campaign — editorial-style compositions</p>
+  </div>
+
+  <div class="posters-grid">
+    <!-- Event Poster -->
+    <div class="poster poster-event">
+      <div class="poster-event-inner">
+        <div class="poster-bg-circle"></div>
+        <div class="poster-lines"></div>
+        <div class="poster-top-tag">Design Week · 2025</div>
+        <div class="poster-eyebrow">Lahore Arts Council Presents</div>
+        <div class="poster-event-name">Rung<br><em>O Noor</em><br>Festival</div>
+        <div class="poster-divider"></div>
+        <div class="poster-details">
+          Friday 14 March 2025<br>
+          Alhamra Arts Centre, Lahore<br>
+          6:00 PM — 11:00 PM<br><br>
+          Music · Exhibitions · Spoken Word
+        </div>
+      </div>
+    </div>
+
+    <!-- Awareness Poster -->
+    <div class="poster poster-awareness">
+      <div class="poster-awareness-inner">
+        <div class="awareness-orb"></div>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(122,158,138,0.7);margin-bottom:0.75rem;position:relative;z-index:2">Mental Health Awareness</div>
+          <div class="awareness-title">You Are<br>Not<br>Alone</div>
+        </div>
+        <div class="awareness-stat">
+          <div class="awareness-big">1 in 4</div>
+          <div class="awareness-context" style="color:rgba(255,255,255,0.4);font-size:0.75rem;margin-top:4px">people experience a mental health<br>condition each year. Breaking stigma<br>starts with a conversation.</div>
+        </div>
+        <div class="awareness-cta">
+          Umang Helpline · 0317-4288665<br>
+          <span style="color:rgba(255,255,255,0.3)">Free · Confidential · 24/7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-meta">
+    <div class="meta-item"><div class="meta-label">Goal</div><div class="meta-value">Balance aesthetic impact with clear information hierarchy for physical print</div></div>
+    <div class="meta-item"><div class="meta-label">Tools Used</div><div class="meta-value">Adobe InDesign · Adobe Photoshop · Canva Pro</div></div>
+    <div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-value">A3 event poster · A3 awareness campaign poster</div></div>
+  </div>
+</section>
+
+<!-- ── PAGE 6: BRAND IDENTITY ── -->
+<section id="brand" class="project-section alt">
+  <div class="proj-header">
+    <p class="section-label">Project 04 &nbsp;&nbsp;&nbsp; Brand Identity</p>
+    <h2 class="proj-title">Verdure Skincare</h2>
+    <p class="proj-subtitle">Complete brand system — logo · colors · typography · business card · social media</p>
+  </div>
+
+  <div class="brand-grid">
+    <div class="brand-logo-section">
+      <div class="brand-logo-card">
+        <div class="brand-logo-ring"></div>
+        <div class="brand-logo-inner">
+          <div class="brand-logo-mark">Ver<span>dure</span></div>
+          <div class="brand-logo-sub">Clean · Conscious Skincare</div>
+        </div>
+      </div>
+
+      <div>
+        <p style="font-family:'Space Mono',monospace;font-size:0.62rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted);margin-bottom:0.75rem;">Brand Colors</p>
+        <div class="brand-colors">
+          <div class="brand-swatch" style="background:#0F1920;border:1px solid rgba(255,255,255,0.1)"><span style="color:rgba(255,255,255,0.4);font-family:'Space Mono',monospace;font-size:0.5rem;">Deep Navy</span></div>
+          <div class="brand-swatch" style="background:#7A9E8A"><span style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:0.5rem;">Sage</span></div>
+          <div class="brand-swatch" style="background:#BDD4C5"><span style="color:#3A6040;font-family:'Space Mono',monospace;font-size:0.5rem;">Mist</span></div>
+          <div class="brand-swatch" style="background:#F5F0E8;border:1px solid rgba(0,0,0,0.08)"><span style="color:#5A504A;font-family:'Space Mono',monospace;font-size:0.5rem;">Cream</span></div>
+        </div>
+      </div>
+
+      <div class="brand-type" style="margin-top:1.5rem;">
+        <p class="type-label">Typography System</p>
+        <div class="type-display">Playfair Display</div>
+        <div class="type-body">For headlines & brand name — elegant, botanical feel</div>
+        <div style="margin-top:0.75rem;">
+          <div style="font-family:'DM Sans',sans-serif;font-size:1rem;color:rgba(255,255,255,0.6);">DM Sans Light</div>
+          <div class="type-body">For body copy — clean, modern readability</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-family:'Space Mono',monospace;font-size:0.62rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted);margin-bottom:1rem;">Collateral</p>
+      <div class="brand-collateral">
+        <!-- Business Card Front -->
+        <div class="biz-card">
+          <div class="biz-name">Verdure Skincare</div>
+          <div>
+            <div class="biz-name" style="font-size:0.78rem;color:var(--sage-light)">Sana Malik</div>
+            <div class="biz-role">Brand Founder</div>
+          </div>
+          <div class="biz-contact">hello@verdure.pk<br>+92 300 123 4567<br>verdure.pk</div>
+        </div>
+
+        <!-- Business Card Back -->
+        <div class="biz-card biz-card-back" style="align-items:center;justify-content:center;display:flex;flex-direction:column;gap:8px">
+          <div class="brand-logo-mark" style="font-size:1.5rem;color:var(--sage-light)">Ver<span style="color:var(--sage)">dure</span></div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.3em;color:rgba(189,212,197,0.4);text-transform:uppercase">Clean · Conscious</div>
+        </div>
+
+        <!-- Social Post -->
+        <div class="brand-social-post">
+          <div class="social-post-decor"></div>
+          <div class="social-post-decor" style="width:60%;height:60%"></div>
+          <div class="social-post-inner">
+            <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(189,212,197,0.5);margin-bottom:0.75rem;">New Arrival</div>
+            <div class="social-product-name">Dew Drop<br>Moisturiser</div>
+            <div class="social-product-sub">Hyaluronic · Aloe · Niacinamide</div>
+            <div style="margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.62rem;color:rgba(189,212,197,0.4);">@verdure.pk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-meta">
+    <div class="meta-item"><div class="meta-label">Goal</div><div class="meta-value">Build a cohesive, premium identity for a clean beauty brand targeting young Pakistani consumers</div></div>
+    <div class="meta-item"><div class="meta-label">Tools Used</div><div class="meta-value">Adobe Illustrator · Adobe InDesign · Canva Pro</div></div>
+    <div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-value">Logo · color system · typography · business cards · social template</div></div>
+  </div>
+</section>
+
+<!-- ── PAGE 7: AI-ASSISTED DESIGN ── -->
+<section id="ai" class="project-section" style="background:#121010;">
+  <div class="proj-header">
+    <p class="section-label">Project 05 &nbsp;&nbsp;&nbsp; AI-Assisted Design</p>
+    <h2 class="proj-title">Luminary — Album Cover</h2>
+    <p class="proj-subtitle">AI-generated concept → human refinement → final polished design</p>
+  </div>
+
+  <div class="ai-grid">
+    <!-- Step 1: AI Concept -->
+    <div class="ai-card">
+      <div class="ai-step-label">
+        <span class="step-num">1</span>
+        AI-Generated Concept
+      </div>
+      <div class="ai-card-body">
+        <div class="ai-concept-visual">
+          <div class="ai-noise"></div>
+          <div class="ai-glow"></div>
+        </div>
+        <p class="ai-label-text">
+          <strong>Midjourney Prompt:</strong>
+          "Ethereal cosmic woman dissolving into stardust, deep purple and black palette, cinematic lighting, surreal editorial photography"<br><br>
+          The AI generated a dramatic concept with strong emotional depth but the typography, composition, and branding were all still missing.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 2: Design Process -->
+    <div class="ai-card">
+      <div class="ai-step-label">
+        <span class="step-num">2</span>
+        Editing and Design Process
+      </div>
+      <div class="ai-card-body">
+        <div class="ai-process-steps">
+          <div class="process-step">
+            <div class="process-icon" style="font-size:0.8rem;color:var(--gold)">01</div>
+            <div class="process-text">
+              <strong>Color grading in Photoshop</strong>
+              Adjusted hue, added teal shadow tones, deepened contrast for print viability
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-icon" style="font-size:0.8rem;color:var(--gold)">02</div>
+            <div class="process-text">
+              <strong>Background cleanup and masking</strong>
+              Removed AI artifacts, fixed edge distortions around subject using layer masks
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-icon" style="font-size:0.8rem;color:var(--gold)">03</div>
+            <div class="process-text">
+              <strong>Typography and layout</strong>
+              Hand-placed in Illustrator, chose Playfair Display italic for the title and Space Mono for track listings
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-icon" style="font-size:0.8rem;color:var(--gold)">04</div>
+            <div class="process-text">
+              <strong>Graphic elements added by hand</strong>
+              Geometric overlays, label text, barcode zone, all designed manually in Illustrator
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Final -->
+    <div class="ai-card" style="grid-column:span 2;">
+      <div class="ai-step-label">
+        <span class="step-num">3</span>
+        Final Polished Design
+      </div>
+      <div class="ai-card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+        <div class="ai-final-visual">
+          <div class="ai-radial"></div>
+          <div class="ai-final-text">
+            LUMINARY
+            <em>by Noor Fatima</em>
+          </div>
+        </div>
+        <div>
+          <p class="ai-label-text" style="margin-bottom:1rem;">
+            <strong>What AI contributed:</strong>
+            The raw visual concept, atmosphere, mood, base imagery.
+          </p>
+          <p class="ai-label-text" style="margin-bottom:1rem;">
+            <strong>What I contributed:</strong>
+            Color grading, retouching, all typography, layout composition, brand elements, print specs, and overall design direction.
+          </p>
+          <p class="ai-disclaimer">
+            AI is a creative starting point, not a finished design. This project shows how to use AI tools as a helper while keeping the human designer in control of the final outcome, the brand voice, and the technical craft.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-meta" style="border-top-color:rgba(255,255,255,0.08);">
+    <div class="meta-item"><div class="meta-label">Goal</div><div class="meta-value">Show professional, ethical use of AI tools as a design accelerator — not a replacement</div></div>
+    <div class="meta-item"><div class="meta-label">AI Tools</div><div class="meta-value">Midjourney v6 · Adobe Firefly</div></div>
+    <div class="meta-item"><div class="meta-label">Design Tools</div><div class="meta-value">Adobe Photoshop · Adobe Illustrator</div></div>
+  </div>
+</section>
+
+<!-- ── LAST PAGE: CONTACT ── -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <p class="contact-eyebrow">Let's Work Together</p>
+  <h2 class="contact-headline">Have a project<br>in <em>mind?</em></h2>
+  <p class="contact-sub">I'm a design student open to collaborations, internships & small projects.</p>
+
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:ayeshaquresshi13@gmail.com">
+      <span class="contact-link-label">Email</span>
+      <span class="contact-link-value">ayeshaquresshi13@gmail.com</span>
+    </a>
+  </div>
+
+  <div class="contact-available">
+    Open to collaborations and internships
+  </div>
+
+  <div class="footer-rule"></div>
+  <p class="footer-credit">Ayesha Arif — Graphic Design Student · Portfolio 2025 · Based in Pakistan</p>
+</section>
+
+</body>
+</html>
